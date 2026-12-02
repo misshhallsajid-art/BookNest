@@ -542,6 +542,27 @@ const grid = (list, opts) => {
 };
 const empty = (h, p, link = `<a class="btn" href="books.html">Browse Books</a>`) => `<div class="empty"><h2>${h}</h2><p>${p}</p><br>${link}</div>`;
 
+function getNewsletterSubs() {
+  try {
+    const v = JSON.parse(localStorage.getItem("booknest_newsletter"));
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+
+function saveNewsletterSub(email) {
+  const clean = String(email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+    return { ok: false, msg: "Please enter a valid email address." };
+  }
+  const list = getNewsletterSubs();
+  if (list.includes(clean)) {
+    return { ok: true, msg: "Already subscribed to BookNest updates." };
+  }
+  list.unshift(clean);
+  try { localStorage.setItem("booknest_newsletter", JSON.stringify(list)); } catch (e) { lsOK = false; }
+  return { ok: true, msg: "Subscribed! Weekly picks & codes will land here." };
+}
+
 function layout() {
   const hdr = $("#hdr"), ftr = $("#ftr");
   if (!hdr || !ftr) return;
@@ -581,10 +602,50 @@ function layout() {
     };
   }
 
-  ftr.innerHTML = `<div class="wrap fg" id="contact"><div><div class="logo" style="font-size:1.5rem">Book<b>Nest</b></div><p style="color:var(--gr);max-width:340px;margin-top:8px">Curated stories, thoughtful ideas, and your personal 2026 reading shelf.</p></div>
-  <div><b>Explore</b><a href="index.html">Home</a><a href="books.html">All Books</a><a href="wishlist.html">Wishlist &amp; Goal</a><a href="cart.html">Cart</a></div>
-  <div><b>Promo Codes</b><a href="cart.html">PINK15 — 15% Off</a><a href="cart.html">BOOKNEST10 — 10% Off</a></div></div>
+  ftr.innerHTML = `<div class="wrap fg" id="contact">
+    <div>
+      <div class="logo" style="font-size:1.5rem">Book<b>Nest</b></div>
+      <p style="color:var(--gr);max-width:300px;margin-top:8px">Curated stories, thoughtful ideas, and your personal 2026 reading shelf.</p>
+    </div>
+    <div>
+      <b>Quick Links</b>
+      <a href="index.html">Home</a>
+      <a href="books.html">All Books</a>
+      <a href="wishlist.html">Wishlist &amp; Goal</a>
+      <a href="cart.html">Cart &amp; Promos</a>
+    </div>
+    <div>
+      <b>Contact &amp; Help</b>
+      <a href="mailto:hello@booknest.demo">hello@booknest.demo</a>
+      <a href="books.html?cat=Self-help">Mindful Picks</a>
+      <a href="wishlist.html">2026 Reading Tracker</a>
+      <a href="checkout.html">Demo Checkout</a>
+    </div>
+    <div class="nl-box">
+      <h4>Newsletter</h4>
+      <p>Get fresh book picks, reading tips, and occasional promo codes.</p>
+      <form class="nl-form" id="nl-form" novalidate>
+        <input type="email" id="nl-email" placeholder="you@example.com" aria-label="Newsletter email address" required>
+        <button type="submit" class="btn sm">Join</button>
+      </form>
+      <div class="nl-status" id="nl-status" aria-live="polite"></div>
+    </div>
+  </div>
   <p class="cp">© 2026 BookNest. Frontend demo, no real orders or payments.</p>`;
+
+  const nlForm = $("#nl-form");
+  if (nlForm) {
+    nlForm.onsubmit = e => {
+      e.preventDefault();
+      const inp = $("#nl-email");
+      const st = $("#nl-status");
+      const res = saveNewsletterSub(inp ? inp.value : "");
+      if (st) st.textContent = res.msg;
+      toast(res.msg);
+      if (res.ok && inp) inp.value = "";
+    };
+  }
+
   const app = $("#app");
   if (!lsOK && app) app.insertAdjacentHTML("afterbegin", `<div class="wrap"><p class="note">Saved items may not persist in this browser.</p></div>`);
 }

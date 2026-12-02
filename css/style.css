@@ -794,3 +794,42 @@ h1,h2,h3,.logo,.ed-logo,.ed-hero-copy h1,.ed-sec h2,.col-ban h3,.tri-card h3,.tr
 @media(max-width:600px){
   .r-note-form{flex-direction:column}
 }
+/* ===== Footer Quick Links & Newsletter ===== */
+.fg{
+  grid-template-columns:1.35fr .85fr .95fr 1.15fr;
+  gap:28px;
+}
+.nl-box h4{
+  font-family:var(--font-serif);
+  font-size:1.1rem;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.nl-box p{
+  font-size:.82rem;
+  color:var(--gr);
+  margin-bottom:10px;
+}
+.nl-form{
+  display:flex;
+  gap:8px;
+}
+.nl-form input{
+  flex:1;
+  min-width:0;
+  padding:9px 12px;
+  font-size:.84rem;
+}
+.nl-status{
+  margin-top:8px;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--accent-dark);
+}
+@media(max-width:900px){
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .fg{grid-template-columns:1fr}
+  .nl-form{flex-direction:column}
+}

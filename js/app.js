@@ -736,6 +736,35 @@ const pages = {
       ${grid(best)}
 
       ${recent.length ? `<div class="ed-sec"><h2>Still on Your Mind</h2><p class="sec-line">Your recently viewed books.</p></div>${grid(recent)}` : ""}
+
+      <section class="trust-sec" id="trusted" aria-label="Trusted by readers">
+        <div class="trust-top">
+          <div>
+            <span class="it-sub">reader community</span>
+            <h2 style="margin-top:4px">Trusted by Everyday Readers</h2>
+            <p class="sec-line" style="margin:4px 0 0">Thoughtful picks, calm reading tools, and a shelf built for consistency.</p>
+          </div>
+          <div class="trust-kpis">
+            <div class="trust-kpi"><b>20 Books</b>Curated Shelves</div>
+            <div class="trust-kpi"><b>4.7 ★</b>Avg Reader Score</div>
+            <div class="trust-kpi"><b>Local Storage</b>Notes &amp; 2026 Goal</div>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <p class="trust-quote">“The Sample Reader timer and saved notes make trying a new book feel effortless before I add it to my cart.”</p>
+            <div class="trust-who"><b>Zoya M.</b><span>Self-help &amp; Fiction reader</span></div>
+          </article>
+          <article class="trust-card">
+            <p class="trust-quote">“Comparing three titles side by side and tracking my 2026 reading goal in one clean pink-and-white space is so refreshing.”</p>
+            <div class="trust-who"><b>Hina S.</b><span>2026 Reading Challenge</span></div>
+          </article>
+          <article class="trust-card">
+            <p class="trust-quote">“Quick Peek previews and promo codes like PINK15 keep browsing fast, clear, and distraction-free.”</p>
+            <div class="trust-who"><b>Daniyal A.</b><span>Business &amp; Science picks</span></div>
+          </article>
+        </div>
+      </section>
     </div>`;
   },
   books() {
@@ -990,7 +1019,7 @@ function scrollToTopNow() {
 }
 
 function reveal() {
-  const els = document.querySelectorAll(".col-ban,.ed-card,.tri-card,.tri-sale,.cat,.detail,.sum,.goal-card");
+  const els = document.querySelectorAll(".col-ban,.ed-card,.tri-card,.tri-sale,.cat,.detail,.sum,.goal-card,.trust-sec");
   if (!("IntersectionObserver" in window)) {
     els.forEach(el => el.classList.add("in"));
     return;
